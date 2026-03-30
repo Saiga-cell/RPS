@@ -8,9 +8,6 @@ const scissorsbtn = document.querySelector("#scissors");
 const playBtn = document.querySelector("#play");
 let humanScore = 0;
 let npcScore = 0;
-
-// humanScoreText.textContent = humanScore;
-// npcScoreText.textContent = npcScore;
         
 function getComputerChoice() {
     let randomNum
