@@ -1,9 +1,17 @@
-let humanScore = 0;
-let npcScore = 0;
-let hu_Choice
+let humanScoreText = document.querySelector("#PScore");
+let npcScoreText = document.querySelector("#NPCScore");
 let npc_Choice
 let round = 1;
+const rockbtn = document.querySelector("#rock");
+const paperbtn = document.querySelector("#paper");
+const scissorsbtn = document.querySelector("#scissors");
+const playBtn = document.querySelector("#play");
+let humanScore = 0;
+let npcScore = 0;
 
+// humanScoreText.textContent = humanScore;
+// npcScoreText.textContent = npcScore;
+        
 function getComputerChoice() {
     let randomNum
 
@@ -13,7 +21,6 @@ function getComputerChoice() {
     }
 
     getRandomArbitrary(1, 4)
-    console.log(randomNum)
     let rock;
     let paper;
     let scissors;
@@ -36,103 +43,123 @@ function getComputerChoice() {
     return npc_Choice;
 }
 
-function getHumanChoice() {
-    hu_Choice = prompt("Whats ur move?", "rock").toLowerCase();
-    if (hu_Choice === "rock") {
-        console.log(hu_Choice);
-    } else if (hu_Choice == "paper") {
-        console.log(hu_Choice);
-    }else if (hu_Choice == "scissors") {
-        console.log(hu_Choice);
-    }
-
-    return hu_Choice;
+function setRock() {
+    hu_Choice = "rock";
+    console.log(hu_Choice);
 }
 
-
-function playRound (humanChoice, npcChoice) {
-    const humanSelection = getHumanChoice().toLowerCase();
-    const npcSelection = getComputerChoice();
-    
-    humanChoice = humanSelection;
-    npcChoice = npcSelection;
-
-    if (humanSelection === "rock" && npcSelection === "rock") {
-        console.log("tie!");
-
-        console.log(humanScore)
-        console.log(npcScore)
-    } else if (humanSelection === "paper" && npcSelection === "paper") {
-        console.log("tie!");
-
-        console.log(humanScore)
-        console.log(npcScore)
-    } else if (humanSelection === "scissors" && npcSelection === "scissors") {
-        console.log("tie!");
-
-        console.log(humanScore)
-        console.log(npcScore)
-    } else  if (humanSelection === "rock" && npcSelection === "paper") {
-        humanScore +=0;
-        npcScore +=1;
-        console.log("Hooman lost point, NPC wins point!");
-
-
-        console.log(humanScore)
-        console.log(npcScore)
-    } else  if (humanSelection === "rock" && npcSelection === "scissors") {
-        humanScore +=1;
-        npcScore +=0;
-        console.log("NPC lost point, Hooman wins point!");
-
-        console.log(humanScore)
-        console.log(npcScore)
-    }else  if (humanSelection === "paper" && npcSelection === "rock") {
-        humanScore +=1;
-        npcScore +=0;
-        console.log("NPC lost point, Hooman wins point!");
-
-        console.log(humanScore)
-        console.log(npcScore)
-    } else  if (humanSelection === "paper" && npcSelection === "scissors") {
-        humanScore +=0;
-        npcScore +=1;
-        console.log("Hooman lost point, NPC wins point!");
-        
-        console.log(humanScore)
-        console.log(npcScore)
-    }else  if (humanSelection === "scissors" && npcSelection === "rock") {
-        humanScore +=0;
-        npcScore +=1;
-        console.log("Hooman lost point, NPC wins point!");
-
-        console.log(humanScore)
-        console.log(npcScore)
-    } else  if (humanSelection === "scissors" && npcSelection === "paper") {
-        humanScore +=1;
-        npcScore +=0;
-        console.log("NPC lost point, Hooman wins point!");
-        
-        console.log(humanScore)
-        console.log(npcScore)
-    }
+function setPaper() {
+    hu_Choice = "paper";
+    console.log(hu_Choice);
 }
 
-function playGame() {
+function setScissors() {
+    hu_Choice = "scissors";
+    console.log(hu_Choice);
+}
+
+rockbtn.addEventListener("click", setRock);
+paperbtn.addEventListener("click", setPaper);
+scissorsbtn.addEventListener("click", setScissors);
+playBtn.addEventListener("click", playRound);
+
+
+function playRound () {
+
+    if (hu_Choice != null) {
+        getComputerChoice();
+    }
+
+    if (hu_Choice === "rock" && npc_Choice === "rock") {
+        console.log("tie!");
+
+        console.log(humanScore)
+        console.log(npcScore)
+    } else if (hu_Choice === "paper" && npc_Choice === "paper") {
+        console.log("tie!");
+
+        console.log(humanScore)
+        console.log(npcScore)
+    } else if (hu_Choice === "scissors" && npc_Choice === "scissors") {
+        console.log("tie!");
+
+        console.log(humanScore)
+        console.log(npcScore)
+    } else  if (hu_Choice === "rock" && npc_Choice === "paper") {
+        humanScore +=0;
+        npcScore +=1;
+        console.log("Hooman lost point, NPC wins point!");
+
+        console.log(humanScore)
+        console.log(npcScore)
+
+        humanScoreText.textContent = humanScore;
+        npcScoreText.textContent = npcScore;
+    } else  if (hu_Choice === "rock" && npc_Choice === "scissors") {
+        humanScore +=1;
+        npcScore +=0;
+        console.log("NPC lost point, Hooman wins point!");
+
+        console.log(humanScore)
+        console.log(npcScore)
+
+        humanScoreText.textContent = humanScore;
+        npcScoreText.textContent = npcScore;
+    }else  if (hu_Choice === "paper" && npc_Choice === "rock") {
+        humanScore +=1;
+        npcScore +=0;
+        console.log("NPC lost point, Hooman wins point!");
+
+        console.log(humanScore)
+        console.log(npcScore)
+
+        humanScoreText.textContent = humanScore;
+        npcScoreText.textContent = npcScore;
+    } else  if (hu_Choice === "paper" && npc_Choice === "scissors") {
+        humanScore +=0;
+        npcScore +=1;
+        console.log("Hooman lost point, NPC wins point!");
+
+        console.log(humanScore)
+        console.log(npcScore)
+
+        humanScoreText.textContent = humanScore;
+        npcScoreText.textContent = npcScore;
+    }else  if (hu_Choice === "scissors" && npc_Choice === "rock") {
+        humanScore +=0;
+        npcScore +=1;
+        console.log("Hooman lost point, NPC wins point!");
+
+        console.log(humanScore)
+        console.log(npcScore)
+
+        humanScoreText.textContent = humanScore;
+        npcScoreText.textContent = npcScore;
+    } else  if (hu_Choice === "scissors" && npc_Choice === "paper") {
+        humanScore +=1;
+        npcScore +=0;
+        console.log("NPC lost point, Hooman wins point!");
+
+        console.log(humanScore)
+        console.log(npcScore)
+
+        humanScoreText.textContent = humanScore;
+        npcScoreText.textContent = npcScore;
+    }
+    checkScoreReal();
+}
+
+function checkScore() {
     if (round == 1) {
-        playRound();
         round += 1;
     }
     if (round == 2 ) {
-        playRound();
         round += 1;
     }
         if (round == 3 ) {
-        playRound();
         round += 1;
     }
         if (round == 4 ) {
-        playRound();
         round += 1;
     }
         if (round == 5 ) {
@@ -150,4 +177,10 @@ function playGame() {
     }
 }
 
-playGame();
+function checkScoreReal() {
+    if (humanScore == 5) {
+        alert("Human Wins!");
+    }   else if (npcScore == 5) {
+        alert("NPC Wins!");
+    }
+}
